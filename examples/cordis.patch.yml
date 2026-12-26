@@ -1,0 +1,18 @@
+# ==== 接入 DeepSeek Harness 的配置样例 ====
+# 放到 ~/.dsh/profiles/<profile>/cordis.patch.yml 的末尾（与已有条目平级）。
+#
+# 关键点：新增插件必须包在 `insert:` 列表里。profile 补丁文件里的普通行
+# 是“按 id 覆盖已有插件”，id 不存在时会被静默忽略——这是最容易踩的坑。
+#
+# 保存后热加载生效，工具名形如 mcp__lab__add。
+
+- insert:
+    - id: mcp-lab
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: lab # 工具前缀：mcp__lab__<tool>
+        transport: stdio
+        command: node
+        args:
+          - C:/path/to/mcp-lab/src/server.js # ← 改成你的实际路径
+        toolLoading: on-demand # 按需加载，避免一次性占满上下文

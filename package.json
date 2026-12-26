@@ -1,0 +1,23 @@
+{
+  "name": "mcp-lab",
+  "version": "0.1.0",
+  "description": "Hand-written, zero-dependency MCP server for learning the protocol and wiring it into DeepSeek Harness",
+  "type": "module",
+  "bin": {
+    "mcp-lab": "src/server.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node scripts/probe.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "json-rpc",
+    "deepseek-harness"
+  ],
+  "license": "MIT"
+}
